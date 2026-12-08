@@ -1,20 +1,20 @@
 
 #!/bin/bash
 
-# Initialize scores and statistics
+# generate scores and statistics
 player_score=0
 computer_score=0
 ties=0
 total_games=0
 
-# Welcome the player
+# welcome
 echo "================================"
 echo "   🪨📄✂️ BASH BATTLE! ✂️📄🪨"
 echo "================================"
 echo "Welcome to Rock, Paper, Scissors!"
 echo "Player: $(whoami)"
 
-# Main game loop
+# the main game loop
 while true
 do
     echo ""
@@ -27,7 +27,7 @@ do
 
     read -r -p "Your choice: " choice
 
-    # Convert player input into a weapon
+    # convert player input into weapon
     case "$choice" in
         1)
             player="Rock"
@@ -47,10 +47,10 @@ do
             ;;
     esac
 
-    # Generate a random number between 1 and 3
+    # generate a random number between 1 and 3
     random=$((RANDOM % 3 + 1))
 
-    # Determine the computer's weapon
+    # determine the computers weapon
     case "$random" in
         1)
             computer="Rock"
@@ -63,16 +63,16 @@ do
             ;;
     esac
 
-    # Display both choices
+    # display both choices
     echo ""
     echo "You chose: $player"
     echo "Computer chose: $computer"
     echo ""
 
-    # Increase the total number of games
+    # increase the total number of games
     ((total_games++))
 
-    # Determine the winner
+    # determine winner
     if [[ "$player" == "$computer" ]]
     then
         echo "IT'S A TIE!"
@@ -102,7 +102,7 @@ do
         ((computer_score++))
     fi
 
-    # Display the current score
+    # display current score
     echo ""
     echo "---------- SCORE ----------"
     echo "You: $player_score"
@@ -112,7 +112,7 @@ do
 
 done
 
-# Calculate win percentage
+# calculate win percentage
 if [[ $total_games -gt 0 ]]
 then
     win_percentage=$((player_score * 100 / total_games))
@@ -120,7 +120,7 @@ else
     win_percentage=0
 fi
 
-# Display final statistics
+# display final statistics
 echo ""
 echo "================================"
 echo "         FINAL SCORE"
@@ -131,10 +131,10 @@ echo "Losses: $computer_score"
 echo "Ties: $ties"
 echo "Win percentage: $win_percentage%"
 
-# Announce the overall winner
+# announce the overall winner
 if [[ $player_score -gt $computer_score ]]
 then
-    echo "YOU ARE THE BASH BATTLE CHAMPION!"
+    echo "YOU ARE THE BASH CHAMPION!"
 elif [[ $player_score -lt $computer_score ]]
 then
     echo "THE COMPUTER WINS THE BATTLE!"
